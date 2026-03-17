@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>userinfo</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.7/css/dataTables.dataTables.css" />
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">userinfo</h4>
+             <a href="{% url 'add' %}" class="btn btn-primary">Add User</a>
+            <form method="get" class="d-flex">
+                
+                <input 
+                    type="text" 
+                    name="q" 
+                    class="form-control me-2" 
+                    
+                   
+                >
+                
+                <button class="btn btn-success">Search</button>
+            </form>
+        </div>
+
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover table-striped" id='infotbl'>
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>
+                            <a href="?sort=username" class="text-white text-decoration-none">
+                                Username
+                            </a>
+                        </th>
+
+                        <th>
+                            <a href="?sort=email" class="text-white text-decoration-none">
+                                Email
+                            </a>
+                        </th>
+
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                {% for i in users %}
+
+                    <tr>
+
+                        <td>{{ i.username }}</td>
+                        <td>{{ i.email }}</td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'editform' pk=i.id %}" class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                             <a href="{% url 'delete' d=i.id %} " class="btn btn-sm btn-danger">
+                                DELETE
+                            </a>
+            
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            No users found
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+  <script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+  <script>
+    $(document).ready( function () {
+    $('#infotbl').DataTable({
+        pagin:true,
+        searching:false,
+        ordering:true,
+        pageLength:4,
+        lengthChange:false,
+    });
+} );
+  </script>
+</body>
+</html>
